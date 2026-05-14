@@ -4,7 +4,7 @@ import pandas as pd
 
 
 GRANULARITY_FREQ = {
-    "hora": "H",
+    "hora": "h",
     "dia": "D",
     # Semana fechando no sábado: domingo 00:00 -> sábado 23:59
     "semana": "W-SAT",
@@ -20,7 +20,7 @@ def _safe_value_columns(df: pd.DataFrame, requested: list[str]) -> list[str]:
 
 
 def _aggregate(df: pd.DataFrame, granularity: str, value_columns: list[str]) -> pd.DataFrame:
-    freq = GRANULARITY_FREQ.get(granularity, "H")
+    freq = GRANULARITY_FREQ.get(granularity, "h")
     grouped = (
         df.groupby(pd.Grouper(key="datetime", freq=freq))[value_columns]
         .sum()
